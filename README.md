@@ -31,7 +31,6 @@ Tienes que ver **`1 passed`**. ✅
 | `demo_password/` | TDD en vivo: `is_valid_password` | Demo |
 | `04_cart_kata/` | **Kata del carrito** con TDD | Tú |
 | `05_ai_experiments/` | TDD + IA: los tres experimentos | Juntos |
-| `06_evals/` | Bonus: ¿y si la función es una IA? | Demo |
 | `solutions/` | Soluciones. ¡Mira solo al final! 🙈 | — |
 
 Para trabajar en una carpeta:
