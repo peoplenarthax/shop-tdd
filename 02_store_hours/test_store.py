@@ -3,9 +3,9 @@ from datetime import datetime
 from store import is_store_open
 
 
-def test_open_on_a_tuesday_morning():
-    tuesday_morning = datetime(2025, 6, 17, 10, 0)
-    assert is_store_open(tuesday_morning) is True
+def test_open_on_a_thursday_morning():
+    thursday_morning = datetime(2025, 6, 19, 10, 0)
+    assert is_store_open(thursday_morning) is True
 
 
 def test_closed_on_sundays():
@@ -14,5 +14,5 @@ def test_closed_on_sundays():
 
 
 def test_closed_after_9pm():
-    tuesday_night = datetime(2025, 6, 17, 21, 30)
-    assert is_store_open(tuesday_night) is False
+    thursday_night = datetime(2025, 6, 19, 21, 30)
+    assert is_store_open(thursday_night) is False

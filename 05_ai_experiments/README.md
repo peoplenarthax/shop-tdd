@@ -23,22 +23,42 @@ Si no, el envío cuesta 4,99 €
 Pregunta: un carrito de 55 € con `F5` → 49,50 €. **¿Paga envío?**
 La regla no lo dice. Encontrar ese hueco es trabajo humano.
 
-## Experimento 2 · ¿Quién testea a quién?
+## Experimento 2 · Tests que te ayudan a iterar
 
-`discount.py` tiene un bug: `"f5"` en minúsculas no tiene descuento. 😬
+Con IA el código cambia muchas veces. Un buen test **no** cambia cada vez que la IA reescribe el código:
+solo se pone rojo cuando cambia **lo que hace**.
 
 **Prompt A** (la IA ve el código)
 ```
-Escribe tests para este código: <pega discount.py>
+Escribe tests para este código: <pega exp2/cart.py>
 ```
 
-**Prompt B** (la IA solo ve la regla)
+**Prompt B** (la IA ve las reglas)
 ```
-Dado 100 € y el código "f5" o "F5"
-Entonces pago 90 €. Escribe los tests.
+Escribe un test por regla. Solo entradas y salidas, sin mirar funciones internas.
+- Carrito vacío → 0
+- Precio × cantidad
+- Varios productos se suman
+- Código "F5" → 10% menos
 ```
 
-¿Cuál de los dos tests encuentra el bug?
+Compara con `exp2/test_brittle.py` (típico del prompt A) y `exp2/test_behavior.py` (prompt B):
+
+- ❌ `test_brittle.py`: comprueba *cómo* está hecho (`_line_total`, cuántas llamadas) y repite la misma regla 3 veces.
+- ✅ `test_behavior.py`: un test por regla, solo entrada → salida.
+
+Ahora la IA "mejora" el código (mismo comportamiento):
+
+```bash
+cd exp2
+pytest -v                  # 9 passed
+cp cart_v2.py cart.py      # la IA refactoriza
+pytest -v                  # 2 failed: solo los tests frágiles
+cp cart_v1.py cart.py      # vuelve al original
+```
+
+El código sigue funcionando y aun así se rompen tests: eso es **ruido**. Te obliga a cambiar tests
+cada vez que la IA itera, y acabas sin saber cuándo un rojo importa.
 
 ## Experimento 3 · La trampa del verde
 
@@ -54,5 +74,5 @@ Verde ≠ correcto. Revisa siempre **por qué** cambió un test.
 
 ```bash
 cd 05_ai_experiments
-pytest -v     # 1 failed: el bug de "f5"
+pytest -v     # 1 failed: el bug de "f5" (experimento 3)
 ```

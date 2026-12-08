@@ -1,10 +1,16 @@
-# Un *fake* para los emails 📧
+# Dobles de test: fake, stub y mock 🎭
 
-`place_order` envía un email de confirmación.
-En un test **no** queremos enviar emails de verdad.
+`place_order` envía un email, `shipping_cost` llama a la API de una empresa de envíos
+y `checkout` cobra con una pasarela de pago. En un test **no** queremos nada de eso de verdad.
 
-**Truco:** el "enviador de emails" entra como **parámetro** (igual que la hora).
-En el test le pasamos un `FakeEmailSender` que solo apunta lo que habría enviado.
+**Truco:** esas piezas entran como **parámetro** (igual que la hora).
+En el test pasamos una versión de mentira:
+
+| Tipo | Qué hace | Aquí |
+|---|---|---|
+| **fake** | versión de mentira que funciona y apunta lo que le piden | `FakeEmailSender` (`fakes.py`) |
+| **stub** | devuelve una respuesta preparada: un precio, un error… | `StubCarrier` (`test_shipping.py`) |
+| **mock** | responde lo que le digas y comprueba cómo lo llamaste | `Mock()` (`test_checkout.py`) |
 
 ```bash
 cd 03_place_order
