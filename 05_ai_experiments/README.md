@@ -1,27 +1,28 @@
 # TDD + IA · tres experimentos 🤖
 
-## Experimento 1 · La IA se inventa las reglas
+## Experimento 1 · Dos líneas más
 
 Prueba los dos prompts con tu asistente de IA favorito y compara.
 
-**Prompt A**
+**Prompt A** · el de siempre
 ```
-Hazme una función que calcule el total del carrito con descuentos y envío.
+Añade códigos de descuento al carrito.
 ```
+La IA decide por ti: ¿qué código? ¿cuánto descuento?
 
-**Prompt B**
+**Prompt B** · casi igual de corto
 ```
-Dado un carrito de 40 €
-Cuando aplico "F5"
-Entonces el subtotal es 36 €
-
-Dado un subtotal ≥ 50 €
-Entonces el envío es gratis
-Si no, el envío cuesta 4,99 €
+Crea apply_discount(price, code):
+el código "F5" quita un 10 %.
+Primero un test:
+100 € con "F5" → 90 €.
+Luego el código. Ejecuta pytest.
 ```
+Una regla, un ejemplo y el test primero. Es lo mismo que `test_discount.py`:
+**Dado** 100 € · **Cuando** con `"F5"` · **Entonces** → 90 €.
 
-Pregunta: un carrito de 55 € con `F5` → 49,50 €. **¿Paga envío?**
-La regla no lo dice. Encontrar ese hueco es trabajo humano.
+Pregunta: **¿y `"f5"` en minúsculas?** La regla no lo dice.
+Encontrar ese hueco es trabajo humano (lo retomamos en el experimento 3).
 
 ## Experimento 2 · Tests que te ayudan a iterar
 
